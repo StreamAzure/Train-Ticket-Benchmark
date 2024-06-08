@@ -40,7 +40,9 @@ public enum SeatClass {
     /**
      * high soft seat
      */
-    HIGHSOFTBED (8,"HighSoftSeat");
+    HIGHSOFTBED (8,"HighSoftSeat"),
+
+    TESTCLASS (9, "TestSeat");
 
     private int code;
     private String name;

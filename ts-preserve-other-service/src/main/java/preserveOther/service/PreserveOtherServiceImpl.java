@@ -36,6 +36,10 @@ public class PreserveOtherServiceImpl implements PreserveOtherService {
     @Autowired
     private DiscoveryClient discoveryClient;
 
+    // ---------------------- Fault reproduction ------------------
+    private int testSeat = 1;
+    // --------------------------------------------------------
+
     private static final Logger LOGGER = LoggerFactory.getLogger(PreserveOtherServiceImpl.class);
 
     private String getServiceUrl(String serviceName) {
@@ -87,10 +91,33 @@ public class PreserveOtherServiceImpl implements PreserveOtherService {
             //LOGGER.info("TripResponse : " + tripResponse.toString());
             if (oti.getSeatType() == SeatClass.FIRSTCLASS.getCode()) {
                 if (tripResponse.getConfortClass() == 0) {
-                    PreserveOtherServiceImpl.LOGGER.warn("[preserve][Step 3][Check seat][Check seat is enough][TripId: {}]",oti.getTripId());
+                    PreserveOtherServiceImpl.LOGGER.warn("[preserve][Step 3][Check seat][Check seat is enough][TripId: {}]", oti.getTripId());
                     return new Response<>(0, "Seat Not Enough", null);
                 }
-            } else {
+            }
+            // ---------------------- Fault reproduction ------------------
+            else if (oti.getSeatType() == SeatClass.TESTCLASS.getCode()){
+                   try{
+                       Thread.sleep(100); // simulate the database operation to check the number of seats.
+                   } catch (Exception e){
+                       e.printStackTrace();
+                   }
+                   if(testSeat <= 0){
+                       PreserveOtherServiceImpl.LOGGER.warn("[Fault Injection][preserve][Step 3][Check seat][Check seat is Not enough]");
+                       return new Response<>(0, "Check Seat Not Enough", null);
+                   }
+                   try{
+                       Thread.sleep(1000); // simulate the delay of database operation
+                   }catch (Exception e){
+                       e.printStackTrace();
+                   }
+                   testSeat --;
+                   if(testSeat < 0){
+                       throw new RuntimeException("[Fault Injection][The seat has been oversold!]");
+                   }
+            }
+            // -------------------------------------------------------------
+            else {
                 if (tripResponse.getEconomyClass() == SeatClass.SECONDCLASS.getCode() && tripResponse.getConfortClass() == 0) {
                     PreserveOtherServiceImpl.LOGGER.warn("[preserve][Step 3][Check seat][Check seat is Not enough][TripId: {}]",oti.getTripId());
                     return new Response<>(0, "Check Seat Not Enough", null);
