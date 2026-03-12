@@ -1,0 +1,7 @@
+version: '3.7'
+services:
+  ts-seat-service:
+    build:
+      context: ./ts-seat-service
+      dockerfile: Dockerfile
+    image: stream/ts-seat-service:f6

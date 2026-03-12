@@ -109,6 +109,11 @@ public class SeatServiceImpl implements SeatService {
             while (isContained(soldTickets, seat)) {
                 seat = rand.nextInt(range) + 1;
             }
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
         ticket.setSeatNo(seat);
         SeatServiceImpl.LOGGER.info("[distributeSeat][Assign new tickets][Use a new seat number][seat number:{}]", seat);
