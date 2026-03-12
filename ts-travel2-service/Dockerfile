@@ -3,7 +3,7 @@ FROM openjdk:8-jre
 RUN /bin/cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && echo 'Asia/Shanghai' >/etc/timezone
 
 ADD ./target/ts-travel2-service-1.0.jar /app/
-ADD ./apache-skywalking-java-agent-9.1.0.tgz /app/
+ADD ./apache-skywalking-java-agent-9.6.0.tgz /app/
 
 ENV SW_AGENT_NAME=ts-travel2-service
 ENV SW_AGENT_COLLECTOR_BACKEND_SERVICES=oap-server:11800
