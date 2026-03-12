@@ -1,0 +1,7 @@
+version: '3.7'
+services:
+  ts-delivery-service:
+    build:
+      context: ./ts-delivery-service
+      dockerfile: Dockerfile
+    image: stream/ts-delivery-service:f7

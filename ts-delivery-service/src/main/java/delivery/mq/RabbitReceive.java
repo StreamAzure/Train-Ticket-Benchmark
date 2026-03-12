@@ -44,6 +44,18 @@ public class RabbitReceive {
 
         if (delivery.getId() == null) {
             delivery.setId(UUID.randomUUID().toString());
+        } else {
+            // Check if the delivery has been processed
+            if (deliveryRepository.findByOrderId(delivery.getOrderId()) != null) {
+                logger.info("[process][Delivery object already processed][orderId: {}]", delivery.getOrderId());
+                return;
+            }
+        }
+
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
 
         try {
