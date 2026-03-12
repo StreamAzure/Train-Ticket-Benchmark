@@ -33,3 +33,5 @@ ENV/
 env.bak/
 venv.bak/
 apache-skywalking-java-agent-9.1.0.tgz
+apache-skywalking-java-agent-9.6.0.tgz
+ts-*/apache-skywalking-java-agent-9.6.0.tgz
