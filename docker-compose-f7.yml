@@ -26,4 +26,5 @@ services:
 
 networks:
   train-ticket:
-    driver: bridge
+    external: true
+    name: tt-f6_train-ticket

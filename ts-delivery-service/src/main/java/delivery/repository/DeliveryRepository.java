@@ -16,7 +16,7 @@ public interface DeliveryRepository extends CrudRepository<Delivery, String> {
 
     Optional<Delivery> findById(String id);
 
-    Delivery findByOrderId(String orderId);
+    Delivery findByOrderId(UUID orderId);
 
     @Override
     List<Delivery> findAll();
