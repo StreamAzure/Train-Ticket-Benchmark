@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.springframework.http.ResponseEntity.ok;
@@ -41,6 +42,20 @@ public class FoodController {
         delivery.setOrderId(UUID.randomUUID());
         delivery.setStationName("Shang Hai");
         delivery.setStoreName("MiaoTing Instant-Boiled Mutton");
+
+        String deliveryJson = JsonUtils.object2Json(delivery);
+        sender.send(deliveryJson);
+        return true;
+    }
+
+    @PostMapping(path = "/test_send_delivery_fault")
+    public boolean test_send_delivery_fault(@RequestBody Map<String, Object> request) {
+        Delivery delivery = new Delivery();
+        delivery.setId(UUID.randomUUID().toString());
+        delivery.setOrderId(UUID.fromString((String) request.get("orderId")));
+        delivery.setFoodName((String) request.get("foodName"));
+        delivery.setStoreName((String) request.get("storeName"));
+        delivery.setStationName((String) request.get("stationName"));
 
         String deliveryJson = JsonUtils.object2Json(delivery);
         sender.send(deliveryJson);

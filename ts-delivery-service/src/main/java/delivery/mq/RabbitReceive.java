@@ -32,7 +32,7 @@ public class RabbitReceive {
     private DeliveryRepository deliveryRepository;
 
 
-    @RabbitListener(queues = Queues.queueName)
+    @RabbitListener(queues = Queues.queueName, concurrency = "2")
     public void process(String payload) {
         Delivery delivery = JsonUtils.json2Object(payload, Delivery.class);
 

@@ -1,7 +1,29 @@
 version: '3.7'
 services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - 5672:5672
+      - 15672:15672
+    networks:
+      - train-ticket
+
   ts-delivery-service:
     build:
       context: ./ts-delivery-service
       dockerfile: Dockerfile
     image: stream/ts-delivery-service:f7
+    networks:
+      - train-ticket
+
+  ts-food-service:
+    build:
+      context: ./ts-food-service
+      dockerfile: Dockerfile
+    image: stream/ts-food-service:f7
+    networks:
+      - train-ticket
+
+networks:
+  train-ticket:
+    driver: bridge

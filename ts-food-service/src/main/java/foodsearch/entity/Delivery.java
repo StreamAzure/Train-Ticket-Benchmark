@@ -11,6 +11,7 @@ public class Delivery {
         //Default Constructor
     }
 
+    private String id;
     private UUID orderId;
     private String foodName;
     private String storeName;
