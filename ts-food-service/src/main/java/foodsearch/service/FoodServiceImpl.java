@@ -89,7 +89,7 @@ public class FoodServiceImpl implements FoodService {
 
             Delivery delivery = new Delivery();
             delivery.setFoodName(addFoodOrder.getFoodName());
-            delivery.setOrderId(UUID.fromString(addFoodOrder.getOrderId()));
+            delivery.setOrderId(addFoodOrder.getOrderId());
             delivery.setStationName(addFoodOrder.getStationName());
             delivery.setStoreName(addFoodOrder.getStoreName());
 
@@ -133,7 +133,7 @@ public class FoodServiceImpl implements FoodService {
 
             Delivery delivery = new Delivery();
             delivery.setFoodName(addFoodOrder.getFoodName());
-            delivery.setOrderId(UUID.fromString(addFoodOrder.getOrderId()));
+            delivery.setOrderId(addFoodOrder.getOrderId());
             delivery.setStationName(addFoodOrder.getStationName());
             delivery.setStoreName(addFoodOrder.getStoreName());
 

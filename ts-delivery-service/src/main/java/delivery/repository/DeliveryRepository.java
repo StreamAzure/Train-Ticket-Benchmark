@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 public interface DeliveryRepository extends CrudRepository<Delivery, String> {
@@ -16,7 +15,7 @@ public interface DeliveryRepository extends CrudRepository<Delivery, String> {
 
     Optional<Delivery> findById(String id);
 
-    Delivery findByOrderId(UUID orderId);
+    Delivery findByOrderId(String orderId);
 
     @Override
     List<Delivery> findAll();

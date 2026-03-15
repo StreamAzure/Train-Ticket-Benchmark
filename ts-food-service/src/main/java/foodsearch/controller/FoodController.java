@@ -39,7 +39,7 @@ public class FoodController {
     public boolean test_send_delivery() {
         Delivery delivery = new Delivery();
         delivery.setFoodName("HotPot");
-        delivery.setOrderId(UUID.randomUUID());
+        delivery.setOrderId(UUID.randomUUID().toString());
         delivery.setStationName("Shang Hai");
         delivery.setStoreName("MiaoTing Instant-Boiled Mutton");
 
@@ -52,7 +52,7 @@ public class FoodController {
     public boolean test_send_delivery_fault(@RequestBody Map<String, Object> request) {
         Delivery delivery = new Delivery();
         delivery.setId(UUID.randomUUID().toString());
-        delivery.setOrderId(UUID.fromString((String) request.get("orderId")));
+        delivery.setOrderId((String) request.get("orderId"));
         delivery.setFoodName((String) request.get("foodName"));
         delivery.setStoreName((String) request.get("storeName"));
         delivery.setStationName((String) request.get("stationName"));

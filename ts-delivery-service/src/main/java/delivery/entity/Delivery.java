@@ -11,7 +11,6 @@ import javax.persistence.Column;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Entity;
-import java.util.UUID;
 
 @Data
 @AllArgsConstructor
@@ -28,7 +27,7 @@ public class Delivery {
     @Column(length = 36)
     private String id;
 
-    private UUID orderId;
+    private String orderId;
     private String foodName;
     private String storeName;
     private String stationName;
