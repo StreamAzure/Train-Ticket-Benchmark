@@ -1,0 +1,248 @@
+# Overhead test infrastructure: nacos, redis, and only the MySQL instances
+# needed by the critical-path services (17 of the original 25+).
+# Removed: notification, rebook, news, voucher, consign, food, delivery,
+#          food-delivery, gateway, station-food, train-food, wait-order.
+
+services:
+
+  nacos:
+    image: nacos/nacos-server:2.0.1
+    ports:
+      - 8848:8848
+      - 9848:9848
+    environment:
+      - MODE=standalone
+    networks:
+      - train-ticket
+
+  redis:
+    image: redis:7.0.0
+    ports:
+      - 6379:6379
+    networks:
+      - train-ticket
+
+  ts-auth-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-user-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-route-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-contacts-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-order-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-order-other-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-config-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_use_native_aio=0, --innodb_buffer_pool_size=32M,
+              --innodb_log_buffer_size=8M, --innodb_log_file_size=16M,
+              --innodb_log_files_in_group=2, --key_buffer_size=8M,
+              --max_connections=50, --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-station-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-train-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-travel-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_use_native_aio=0, --innodb_buffer_pool_size=32M,
+              --innodb_log_buffer_size=8M, --innodb_log_file_size=16M,
+              --innodb_log_files_in_group=2, --key_buffer_size=8M,
+              --max_connections=50, --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-travel2-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_use_native_aio=0, --innodb_buffer_pool_size=32M,
+              --innodb_log_buffer_size=8M, --innodb_log_file_size=16M,
+              --innodb_log_files_in_group=2, --key_buffer_size=8M,
+              --max_connections=50, --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-price-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-security-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-inside-payment-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-payment-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-assurance-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+  ts-consign-price-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command: [--innodb_buffer_pool_size=32M, --innodb_log_buffer_size=8M,
+              --innodb_log_file_size=16M, --innodb_log_files_in_group=2,
+              --key_buffer_size=8M, --max_connections=50,
+              --table_open_cache=64, --performance_schema=OFF]
+    networks:
+      - train-ticket
+
+networks:
+  train-ticket:
+    driver: bridge

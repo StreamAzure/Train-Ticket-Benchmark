@@ -1,0 +1,35 @@
+# SkyWalking OAP overlay for overhead test.
+# Apply on top of docker-compose-overhead-infra.yml + docker-compose-overhead-svc.yml
+# to get the 'skywalking' measurement variant.
+#
+# OAP is capped at 4 CPUs / 4 GB to prevent it from starving application
+# services and making the overhead numbers non-reproducible.
+
+services:
+
+  oap-server:
+    image: apache/skywalking-oap-server:9.2.0
+    container_name: oap-server
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+    networks:
+      - train-ticket
+
+  oap-ui:
+    image: apache/skywalking-ui:9.2.0
+    container_name: oap-ui
+    restart: always
+    environment:
+      - SW_OAP_ADDRESS=http://oap-server:12800
+    ports:
+      - "8090:8080"
+    networks:
+      - train-ticket
+
+networks:
+  train-ticket:
+    driver: bridge
